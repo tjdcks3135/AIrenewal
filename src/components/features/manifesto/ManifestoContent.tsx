@@ -51,33 +51,45 @@ function SectionIndex({ no, label, as: Tag = "p", id }: { no: number; label: str
   );
 }
 
-function Section({ className, children, labelledBy }: { className?: string; children: ReactNode; labelledBy: string }) {
+/** tight: 위 여백을 줄인다 — 타이틀 바로 아래 인용이 첫 화면에 보이도록 (문학적 뿌리) */
+function Section({ className, children, labelledBy, tight = false }: { className?: string; children: ReactNode; labelledBy: string; tight?: boolean }) {
   return (
     <section aria-labelledby={labelledBy} className={cn("border-t border-line", className)}>
-      <div className="container-page grid grid-cols-1 gap-6 py-9 lg:grid-cols-12 lg:gap-gutter lg:py-10">{children}</div>
+      <div
+        className={cn(
+          "container-page grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-gutter",
+          tight ? "pt-7 pb-9 lg:pt-8 lg:pb-10" : "py-9 lg:py-10",
+        )}
+      >
+        {children}
+      </div>
     </section>
   );
 }
 
-/** 1. 타이틀 — 사진 ① + 모토 + 창립일 + 서명 수 */
+/** 1. 타이틀 — 사진 ① + 모토 + 창립일 + 서명 수
+ *  사진과 글을 같은 12칸 격자(본문 섹션과 같은 여백) 안에 나란히 두고, 글의 마지막 줄을 사진 아래 끝선에 맞춘다.
+ *  사진 높이를 줄여 다음 섹션의 톨스토이 인용이 첫 화면(1440×900·1920×1080)에 들어오게 한다. */
 function TitleSection() {
   const signatures = useSignatureCount();
   return (
-    <section aria-labelledby="manifesto-title" className="grid grid-cols-1 lg:grid-cols-12">
-      <div className="container-page flex flex-col justify-end gap-6 pt-7 pb-9 lg:col-span-5 lg:px-8 lg:py-10">
-        <SectionIndex no={1} label={`${MANIFESTO_SECTIONS.title} · ${MANIFESTO_TITLE.date}`} />
-        <h1 id="manifesto-title" className="text-h1 text-text">
-          <Rich text={MANIFESTO_TITLE.heading} />
-        </h1>
-        <StatCounter
-          value={signatures.status === "loading" ? null : signatures.value}
-          format={MANIFESTO_TITLE.signatures}
-          className="text-h3 text-text-2"
-        />
-      </div>
-      {/* 사진: 모바일 4:5, 데스크톱 3:2 + 12칸 중 7칸 (메인 PhotoSection 과 같은 비율) */}
-      <div className="relative aspect-4/5 order-first lg:col-span-7 lg:aspect-3/2">
-        <PhotoFrame photo={MANIFESTO_TITLE.photo} priority sizes="(min-width: 1024px) 60vw, 100vw" />
+    <section aria-labelledby="manifesto-title">
+      <div className="container-page grid grid-cols-1 gap-6 pt-6 pb-9 lg:grid-cols-12 lg:items-end lg:gap-gutter lg:pt-7 lg:pb-8">
+        {/* 사진: 모바일 4:5, 데스크톱 3:2 · 12칸 중 6칸 */}
+        <div className="relative aspect-4/5 lg:col-span-6 lg:aspect-3/2">
+          <PhotoFrame photo={MANIFESTO_TITLE.photo} priority sizes="(min-width: 1024px) 50vw, 100vw" />
+        </div>
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8">
+          <SectionIndex no={1} label={`${MANIFESTO_SECTIONS.title} · ${MANIFESTO_TITLE.date}`} />
+          <h1 id="manifesto-title" className="text-h1 text-text">
+            <Rich text={MANIFESTO_TITLE.heading} />
+          </h1>
+          <StatCounter
+            value={signatures.status === "loading" ? null : signatures.value}
+            format={MANIFESTO_TITLE.signatures}
+            className="text-h3 text-text-2"
+          />
+        </div>
       </div>
     </section>
   );
@@ -86,7 +98,7 @@ function TitleSection() {
 /** 2. 문학적 뿌리 — 톨스토이 인용 */
 function RootsSection() {
   return (
-    <Section labelledBy="manifesto-roots">
+    <Section labelledBy="manifesto-roots" tight>
       <div className="lg:col-span-4">
         <SectionIndex as="h2" id="manifesto-roots" no={2} label={MANIFESTO_SECTIONS.roots} />
       </div>
