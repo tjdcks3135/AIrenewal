@@ -2,7 +2,7 @@
 
 const numberFormat = new Intl.NumberFormat("ko-KR");
 
-/** 102418 → "102,418" */
+/** 12418 → "12,418" */
 export const formatNumber = (n: number) => numberFormat.format(n);
 
 /** "3분 전", "2일 전" (FEATURES.md §3.2 마음 피드 표기) */

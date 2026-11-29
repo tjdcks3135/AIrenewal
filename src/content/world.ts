@@ -25,7 +25,7 @@ export const WORLD = {
   /** 서명 수 기본값 (조합원 3,902명) */
   signaturesBase: 3902,
   /** 모인 마음 기본값 */
-  feelingsBase: 102418,
+  feelingsBase: 12418,
   /** 아이가 자란 시간 */
   childDays: 365,
 } as const;
