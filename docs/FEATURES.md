@@ -50,6 +50,7 @@
 - **돌리기**: 마우스·손가락으로 끌면 그 방향으로 구가 돈다 (놓으면 관성으로 천천히 멈춤). 가만히 두면 아주 천천히 저절로 돈다. 키보드: 안개에 초점을 두고 화살표 키.
   - 안개의 색도 돌리는 방향으로 함께 흐른다.
   - 모바일: 가로로 끌어 돌린다 (세로로 끌면 페이지 스크롤).
+  - 안내 "안개를 끌어 돌려 보세요"(캡처 모드에서는 숨김): 데스크톱은 입력창 줄의 **오른쪽 끝**, 모바일은 안개 아래 — 안개 속 마음을 가리지 않게 (2026-11-29 변경, 이전: 입력창 바로 위 가운데).
   - 새 마음이 오면 그 마음이 앞쪽으로 오도록 돈다.
 - 별도의 피드 목록은 두지 않는다 (PAGES.md §7). 스크린리더: 안개 속 마음은 화면 밖 목록(최신 24개)으로 읽힌다.
 - 로딩: 안개는 희미한 기본 형태. 0개: 안개 가운데에 빈 상태 문구 (§6).
@@ -111,7 +112,8 @@
 ```
 profiles     id(=auth.users.id), display_name, prior_job, reasons text[], message,
              member_no int unique, phone (nullable), pledged_at, is_seed, created_at
-feelings     id, user_id → profiles, emotion (enum 8종, 분석용 — 화면에 보이지 않음), hue int(0~359, 사용자가 고른 색상),
+feelings     id, user_id → profiles, emotion (enum 8종 + custom, 분석용 — 화면에 보이지 않음),
+             emotion_label text(≤12, 직접 입력한 감정 이름 — custom 일 때), hue int(0~359, 마음의 색상),
              body text(≤300), is_seed, created_at
 posts        id, user_id → profiles, category (enum), title, body, is_pinned (오늘의 질문),
              is_seed, created_at
@@ -132,6 +134,7 @@ reactions    post_id, user_id, created_at  (공감, 1인 1회, PK=post_id+user_i
   - 글자 수 제한은 `feelings.body` 300자만 DB 에서 강제. 나머지는 빈 값 금지만.
   - `TODO(팀)` 가입 때 입력한 "남길 말"(message)·"연대하는 이유"(reasons)는 지금 누구나 읽을 수 있다. 공개해도 되는지.
 - `supabase/migrations/20261127000000_feeling_hue.sql` (2026-11-27): `feelings.hue` 추가 — 마음의 색을 사용자가 고른다. 감정(emotion)은 입력은 받되 화면에 보이지 않는 분석용. 기존 마음은 감정 팔레트 색의 색상값으로 채운다.
+- `supabase/migrations/20261129000000_feeling_custom_emotion.sql` (2026-11-29): 감정 enum 에 `custom`(직접 입력) 추가 + `feelings.emotion_label`(1~12자). 감정 칩을 고르면 색은 감정마다 정해진 색상, 직접 입력이면 사용자가 견본 12색에서 고른 색상.
 - 예시 데이터: `supabase/seed.sql`
   - 예시 조합원 6명(CONTENT.md §4 화자)은 로그인할 수 없는 계정. 조합원 번호는 세계관 숫자 안쪽 3897–3902.
   - 다시 실행해도 안전하다: 예시 조합원·글은 갱신, 예시 마음·댓글만 새로 넣는다. 실제 사용자 데이터와, 참여자가 예시 글에 단 댓글·공감은 그대로 남는다.

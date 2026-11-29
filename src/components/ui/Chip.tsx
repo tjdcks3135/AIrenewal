@@ -28,7 +28,16 @@ const DOT: Record<ChipTone, string> = {
 const BASE =
   "inline-flex h-6 items-center gap-2 rounded-sm border px-4 text-caption font-medium whitespace-nowrap";
 
-function chipClasses(selected: boolean) {
+/**
+ * look: neutral = 피그마 Badge(선택 전 Silver Gray) / light = 흰 바탕 칩 (AI키우기 감정 칩 — 안개 위)
+ * muted: 다른 칩이 골라졌을 때 글자만 흐리게 (light 에서)
+ */
+export type ChipLook = "neutral" | "light";
+
+function chipClasses(selected: boolean, look: ChipLook = "neutral", muted = false) {
+  if (look === "light") {
+    return cn(BASE, "bg-surface", selected ? "border-action text-text" : "border-transparent", !selected && (muted ? "text-text-3" : "text-text"));
+  }
   return cn(BASE, selected ? "border-action bg-surface text-text" : "border-transparent bg-surface-2 text-text");
 }
 
@@ -40,17 +49,19 @@ function Dot({ tone }: { tone?: ChipTone }) {
 type ChipButtonProps = Omit<ComponentProps<"button">, "children"> & {
   tone?: ChipTone;
   selected: boolean;
+  look?: ChipLook;
+  muted?: boolean;
   children: ReactNode;
 };
 
 /** 선택 가능한 칩 (감정 선택, 카테고리 필터). aria-pressed 로 상태를 알린다. */
-export function Chip({ tone, selected, className, type = "button", children, ...rest }: ChipButtonProps) {
+export function Chip({ tone, selected, look, muted, className, type = "button", children, ...rest }: ChipButtonProps) {
   return (
     <button
       type={type}
       aria-pressed={selected}
       className={cn(
-        chipClasses(selected),
+        chipClasses(selected, look, muted),
         "transition-colors duration-fast ease-out",
         !selected && "hover:border-line",
         "disabled:cursor-not-allowed disabled:text-text-3 disabled:hover:border-transparent",

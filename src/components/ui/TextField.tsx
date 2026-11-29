@@ -16,14 +16,16 @@ type FieldFrameProps = {
   error?: ReactNode;
   /** 글자 수 카운터: 현재 길이와 최대 길이 */
   count?: { current: number; max: number };
+  /** 라벨을 스크린리더에만 (안내문으로 뜻이 분명할 때) */
+  hideLabel?: boolean;
   children: ReactNode;
 };
 
-function FieldFrame({ id, label, required, help, error, count, children }: FieldFrameProps) {
+function FieldFrame({ id, label, required, help, error, count, hideLabel, children }: FieldFrameProps) {
   const over = count ? count.current > count.max : false;
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-caption font-medium text-text">
+      <label htmlFor={id} className={hideLabel ? "sr-only" : "text-caption font-medium text-text"}>
         {label}
         {required && (
           <span className="ml-1 text-action" aria-hidden>
@@ -76,6 +78,7 @@ type CommonProps = {
   /** true 이면 maxLength 기준 카운터를 표시 */
   showCount?: boolean;
   surface?: FieldSurface;
+  hideLabel?: boolean;
 };
 
 type TextFieldProps = Omit<ComponentProps<"input">, "id"> & CommonProps & { id?: string };
@@ -132,6 +135,7 @@ export function TextArea({
   value,
   rows = 4,
   surface = "solid",
+  hideLabel,
   className,
   ...rest
 }: TextAreaProps) {
@@ -142,6 +146,7 @@ export function TextArea({
     <FieldFrame
       id={fieldId}
       label={label}
+      hideLabel={hideLabel}
       required={required}
       help={help}
       error={error}

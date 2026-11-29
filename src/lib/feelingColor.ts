@@ -1,7 +1,8 @@
 // 마음의 색 (DESIGN.md §1.3): 사용자가 고른 색상(hue 0~359) + 고정 채도·밝기(--feeling-saturation / --feeling-lightness)
 
 /** CSS 색 문자열 — 채도·밝기는 토큰에서 */
-export const feelingCss = (hue: number) => `hsl(${hue} var(--feeling-saturation) var(--feeling-lightness))`;
+export const feelingCss = (hue: number, alpha = 1) =>
+  `hsl(${hue} var(--feeling-saturation) var(--feeling-lightness) / ${alpha})`;
 
 function readPercent(name: string, fallback: number): number {
   if (typeof window === "undefined") return fallback;

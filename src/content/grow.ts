@@ -18,9 +18,12 @@ export const GROW_TEXT = {
   input: {
     // [초안]
     emotionLegend: "지금 어떤 마음인가요",
-    // [초안]
-    hueLabel: "이 마음의 색",
-    hueAria: "마음의 색상, 0에서 359도",
+    // [초안] 칩 8개에 없는 마음 — 이름과 색을 직접 (2026-11-29)
+    custom: "직접 입력",
+    customLabel: "마음의 이름",
+    customPlaceholder: "예: 설렘",
+    colorButton: "색 고르기",
+    colorAria: (n: number) => `색 ${n}`,
     // [초안]
     bodyLabel: "아이에게 들려줄 이야기",
     // [이전]
