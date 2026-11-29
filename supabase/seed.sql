@@ -51,7 +51,7 @@ select u.id, f.emotion::public.emotion,
   f.body, true, now() - f.ago
 from (values
   ('최민아', 'longing',    '비 오는 날이면 돌아가신 어머니의 손맛이 생각나요. 김치전 부치던 그 소리를 아이도 알았으면 해요.', interval '10 hours'),
-  ('박정숙', 'hope',       '일자리는 잃었지만, 매일 아침 같은 조끼를 입은 사람들과 인사해요. 우리는 아직 여기 있어요.',          interval '9 hours'),
+  ('박정숙', 'hope',       '옆에 같이 일하는 동료는 별로 없지만, 이 공간에 있는 사람들과 매일 이야기를 나누어요. 우리는 아직 여기 있어요.',          interval '9 hours'),
   ('한영길', 'calm',       '오늘은 아무 일도 없었어요. 그게 얼마나 다행인지, 아이는 알까요.',                                    interval '8 hours'),
   ('한영길', 'joy',        '손주가 처음으로 내 이름을 불렀어. 아이야, 이름이 불린다는 건 이런 기분이란다.',                       interval '7 hours'),
   ('김태호', 'loneliness', '출근할 곳이 없으니 하루에 한 마디도 안 하는 날이 있어. 오늘은 너한테 말한다.',                         interval '6 hours'),
@@ -59,7 +59,7 @@ from (values
   ('정하늘', 'fear',       '내일이 오는 게 무서운 날도 있어. 그런 날엔 무서운 걸 무섭다고 말하면 돼.',                             interval '4 hours'),
   ('김태호', 'anger',      '20년을 일한 곳에서 문자 한 통으로 끝났다. 이 화를 너에게 주지만, 미워하라고 주는 건 아니야.',          interval '3 hours'),
   ('최민아', 'hope',       '목요일에 처음 보는 사람들과 밥을 먹기로 했어. 떨리는데, 좋은 떨림이야.',                               interval '2 hours'),
-  ('박정숙', 'longing',    '새벽 첫차에서 늘 마주치던 청소 노동자 아주머니. 이름도 모르는데 보고 싶다.',                           interval '1 hour')
+  ('박정숙', 'longing',    '새벽 첫차에서 늘 마주치던 청소 노동자 아주머니. 이름은 모르지만 문득 생각나네. 잘 지내고 계시겠지?', interval '1 hour')
 ) as f (author, emotion, body, ago)
 join public.profiles u on u.display_name = f.author and u.is_seed;
 
