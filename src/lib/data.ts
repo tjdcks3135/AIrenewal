@@ -1,4 +1,4 @@
-import type { Category, Emotion } from "@/content/taxonomy";
+import type { Category, FeelingEmotion } from "@/content/taxonomy";
 import { getSupabase } from "@/lib/supabase/client";
 
 // 데이터 읽기 함수. 화면 컴포넌트는 Supabase 를 직접 부르지 않고 여기를 거친다.
@@ -30,13 +30,13 @@ export async function fetchRealSignaturesCount(): Promise<number> {
 }
 
 /** 마음 한 개. emotion 은 분석용(화면에 보이지 않음), 색은 hue (FEATURES.md §3.1·§5) */
-export type FeelingView = { id: string; emotion: Emotion; hue: number; body: string; name: string; createdAt: string };
+export type FeelingView = { id: string; emotion: FeelingEmotion; hue: number; body: string; name: string; createdAt: string };
 
 const FEELING_SELECT = "id, emotion, hue, body, created_at, profiles(display_name)" as const;
 
 type FeelingRowWithName = {
   id: string;
-  emotion: Emotion;
+  emotion: FeelingEmotion;
   hue: number;
   body: string;
   created_at: string;
@@ -72,10 +72,18 @@ export async function fetchFeeling(id: string): Promise<FeelingView | null> {
 export const FEELING_MAX_LENGTH = 300;
 
 /** 아이에게 마음 전하기 (로그인한 조합원만 — RLS 가 user_id 를 본인으로 강제). 실패하면 DataError */
-export async function insertFeeling(emotion: Emotion, hue: number, body: string): Promise<void> {
+export async function insertFeeling(
+  emotion: FeelingEmotion,
+  hue: number,
+  body: string,
+  emotionLabel?: string,
+): Promise<void> {
   const supabase = getSupabase();
   if (!supabase) throw new DataError("not configured");
-  const { error } = await supabase.from("feelings").insert({ emotion, hue: Math.round(hue) % 360, body: body.trim() });
+  const label = emotion === "custom" ? emotionLabel?.trim() || null : null;
+  const { error } = await supabase
+    .from("feelings")
+    .insert({ emotion, emotion_label: label, hue: Math.round(hue) % 360, body: body.trim() });
   if (error) throw new DataError(error.message);
 }
 
@@ -96,7 +104,7 @@ export async function fetchRecentDiscussions(limit: number): Promise<DiscussionP
 }
 
 /** 새 마음이 들어올 때마다 호출 (Realtime). 해제 함수를 돌려준다. */
-export type NewFeelingRow = { id: string; is_seed: boolean; emotion: Emotion };
+export type NewFeelingRow = { id: string; is_seed: boolean; emotion: FeelingEmotion };
 
 export function subscribeToNewFeelings(onInsert: (row: NewFeelingRow) => void): () => void {
   const supabase = getSupabase();

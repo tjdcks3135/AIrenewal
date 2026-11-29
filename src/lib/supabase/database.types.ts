@@ -2,7 +2,7 @@
 // 스키마를 바꾸면 이 파일도 함께 고친다. (Supabase CLI 가 생기면 `supabase gen types` 로 대체)
 // Insert/Update 는 컬럼 권한(migration 의 grant)과 같게 둔다: 사용자가 쓸 수 있는 컬럼만.
 
-import type { Category, Emotion } from "@/content/taxonomy";
+import type { Category, FeelingEmotion } from "@/content/taxonomy";
 
 export type Database = {
   public: {
@@ -33,14 +33,16 @@ export type Database = {
         Row: {
           id: string;
           user_id: string;
-          emotion: Emotion;
+          emotion: FeelingEmotion;
+          /** 직접 입력한 감정 이름 (emotion = custom 일 때, migrations/20261129000000_feeling_custom_emotion.sql) */
+          emotion_label: string | null;
           /** 사용자가 고른 색상 0~359 (migrations/20261127000000_feeling_hue.sql) */
           hue: number;
           body: string;
           is_seed: boolean;
           created_at: string;
         };
-        Insert: { emotion: Emotion; hue: number; body: string };
+        Insert: { emotion: FeelingEmotion; emotion_label?: string | null; hue: number; body: string };
         Update: never;
         Relationships: [
           { foreignKeyName: "feelings_user_id_fkey"; columns: ["user_id"]; referencedRelation: "profiles"; referencedColumns: ["id"] },
@@ -91,7 +93,7 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: Record<never, never>;
-    Enums: { emotion: Emotion; post_category: Category };
+    Enums: { emotion: FeelingEmotion; post_category: Category };
     CompositeTypes: Record<never, never>;
   };
 };

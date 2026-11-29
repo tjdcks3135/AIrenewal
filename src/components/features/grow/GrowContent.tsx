@@ -72,11 +72,14 @@ export function GrowContent() {
     </div>
   );
 
-  const hint = !capture && items.length > 0 && (
-    <p aria-hidden className="text-center text-caption text-text-3">
-      {GROW_TEXT.dragHint}
-    </p>
-  );
+  // 끌어 돌리기 안내: 안개 속 마음을 가리지 않게 가장자리에 (데스크톱: 오른쪽 아래 구석)
+  const hint = (className?: string) =>
+    !capture &&
+    items.length > 0 && (
+      <p aria-hidden className={cn("text-caption text-text-3", className)}>
+        {GROW_TEXT.dragHint}
+      </p>
+    );
 
   const emptyText = empty && <p className="px-8 text-center text-body text-text-2">{GROW_TEXT.empty}</p>;
 
@@ -91,12 +94,15 @@ export function GrowContent() {
           <FeelingSphere items={items} motion={motion} frame="dome" still={capture} reduced={reduced} className="absolute inset-0 isolate" />
 
           {/* 위: 헤드카피·카운터 / 아래: 입력창 — 사이는 비워 두어 안개 속 마음을 끌 수 있게 */}
-          <div className="pointer-events-none relative container-page flex h-full flex-col items-center justify-between pt-10 pb-7">
+          <div className="pointer-events-none relative container-page flex h-full flex-col items-center justify-between pt-10 pb-5">
             <div className="pointer-events-auto">{heading}</div>
             {emptyText}
-            <div className="pointer-events-auto flex w-7/12 flex-col items-center gap-3">
-              {hint}
-              <FeelingInput className="w-full" />
+            {/* 입력창은 가운데, 안내는 같은 줄 오른쪽 끝 아래 */}
+            <div className="relative flex w-full justify-center">
+              <div className="pointer-events-auto w-7/12">
+                <FeelingInput className="w-full" />
+              </div>
+              {hint("absolute right-0 bottom-0 text-right")}
             </div>
           </div>
         </section>
@@ -108,7 +114,7 @@ export function GrowContent() {
             <FeelingSphere items={items} motion={motion} frame="circle" still={capture} reduced={reduced} className="absolute inset-0 isolate" />
             {empty && <div className="pointer-events-none absolute inset-0 flex items-center justify-center">{emptyText}</div>}
           </div>
-          {hint}
+          {hint("text-center")}
           <FeelingInput className="w-full" />
         </section>
       )}

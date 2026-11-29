@@ -129,6 +129,7 @@
 
   --shadow-overlay: 0 24px 80px rgba(37, 42, 40, 0.16); /* 모달 전용 */
   --blur-glass: 24px; /* 안개 위 유리 패널 (AI키우기 입력창) */
+  --glow-inset: 24px; /* AI키우기 이야기 칸: 고른 마음의 색이 테두리에서 안쪽으로 번지는 거리 */
   --blur-aura: 12px; /* 커뮤니티 버블의 빛 번짐 */
 
   /* 커뮤니티 버블 지름 S/M/L (DESIGN.md §3 Bubble) */
